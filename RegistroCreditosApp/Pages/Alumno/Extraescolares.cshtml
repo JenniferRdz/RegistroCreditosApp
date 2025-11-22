@@ -1,0 +1,171 @@
+﻿@page
+@model RegistroCreditosApp.Pages.Alumno.ExtraescolaresModel
+@{
+    ViewData["Title"] = "Actividades Extraescolares";
+}
+
+<!-- Hero -->
+<section class="hero position-relative mb-5"
+         style="background-image:url('/images/banner-actividades.jpg');
+                background-size:cover;background-position:center;
+                color:#fff;padding:88px 0;">
+    <div class="hero-overlay position-absolute top-0 start-0 w-100 h-100" style="background:rgba(0,0,0,0.45);"></div>
+    <div class="container position-relative text-center">
+        <h1 class="display-6 fw-bold mb-2">Actividades Extraescolares</h1>
+        <p class="lead mb-0">Sube la evidencia firmada por tu responsable. Máx. 2 créditos.</p>
+    </div>
+</section>
+
+<div class="container py-3 ext-wrapper">
+
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+        <div>
+            <h2 class="mb-1 fw-bold">Evidencias <small class="text-muted">(máx. 2 créditos)</small></h2>
+            <div class="small text-muted">Solo necesitas subir el archivo firmado (PDF, JPG o PNG).</div>
+        </div>
+        <a asp-page="/Info/ExtraescolaresInfo" class="btn btn-outline-secondary">
+            <i class="bi bi-info-circle me-1"></i>
+            ¿Qué son las actividades extraescolares?
+        </a>
+    </div>
+
+    <div class="alert alert-info d-flex align-items-start gap-2 mb-4" role="alert">
+        <i class="bi bi-lightbulb mt-1"></i>
+        <div>
+            <strong>Tips:</strong> Preferentemente PDF (con sello y firma). Tamaño máx. 10&nbsp;MB.
+            El comité valida horas y créditos; aquí solo adjuntas la evidencia.
+        </div>
+    </div>
+
+    <!-- Formulario -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+            <form method="post" enctype="multipart/form-data" class="row g-3 align-items-center">
+                <div class="col-lg-7">
+                    <label class="form-label small mb-1">Archivo de evidencia</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-paperclip"></i></span>
+                        <input name="ArchivoEvidencia" type="file" accept=".pdf,.jpg,.jpeg,.png" class="form-control" required />
+                    </div>
+                    <div class="form-text">Formatos permitidos: PDF, JPG o PNG.</div>
+                </div>
+
+                <div class="col-lg-3">
+                    <label class="form-label small mb-1">Nombre corto (opcional)</label>
+                    <input name="NombreEvidencia" class="form-control" placeholder="p. ej., constancia_deporte.pdf" />
+                </div>
+
+                <div class="col-lg-2 d-grid">
+                    <label class="form-label invisible">.</label>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-cloud-upload me-1"></i> Subir
+                    </button>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label small mb-1">Observación (opcional)</label>
+                    <input name="Observacion" class="form-control" placeholder="Ej.: Torneo intramuros, equipo Tigres" />
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Tabla de evidencias -->
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table align-middle mb-0 table-hover">
+                    <thead class="table-light sticky-top" style="top:0; z-index:1;">
+                        <tr class="text-uppercase small text-muted">
+                            <th style="width:80px;">ID</th>
+                            <th>Archivo</th>
+                            <th class="text-center" style="width:160px;">Estado</th>
+                            <th class="text-center" style="width:140px;">Horas aprob.</th>
+                            <th class="text-center" style="width:110px;">Créditos</th>
+                            <th style="width:240px;">Obs.</th>
+                            <th style="width:120px;"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td><a href="#" class="fw-semibold">REPORTE BIMESTRAL_1.pdf</a></td>
+                            <td class="text-center">
+                                <span class="badge rounded-pill bg-warning text-dark">En revisión</span>
+                            </td>
+                            <td class="text-center">20</td>
+                            <td class="text-center">1</td>
+                            <td class="text-muted">OK</td>
+                            <td class="text-end">
+                                <div class="btn-group">
+                                    <a class="btn btn-sm btn-outline-secondary"><i class="bi bi-eye"></i></a>
+                                    <a class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<style>
+    :root {
+        --azul-encabezado: #0F3B66;
+    }
+
+    .ext-wrapper .card {
+        border-radius: 14px;
+    }
+
+    .ext-wrapper .btn {
+        border-radius: 10px;
+    }
+
+    .table thead th {
+        letter-spacing: .4px;
+    }
+
+    .table-hover tbody tr:hover {
+        background: #f8fafc;
+    }
+
+    .bg-wait {
+        background: #fff3cd;
+        color: #664d03;
+    }
+
+    .bg-acc {
+        background: #e6f4ea;
+        color: #0b6b2d;
+    }
+
+    .bg-rej {
+        background: #fde7e9;
+        color: #8a1c1c;
+    }
+
+    .btn-primary {
+        background: linear-gradient(90deg, #7c3aed, #2563eb);
+        color: #fff;
+        border: none;
+        border-radius: 12px;
+        padding: 0.8rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+        }
+
+    @@media (max-width: 640px) {
+        .btn-group .btn {
+            padding: .25rem .5rem;
+        }
+    }
+</style>
+

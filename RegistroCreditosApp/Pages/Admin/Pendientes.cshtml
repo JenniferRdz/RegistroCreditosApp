@@ -1,0 +1,48 @@
+﻿@page
+@model RegistroCreditosApp.Pages.Admin.PendientesModel
+@{
+    ViewData["Title"] = "Pendientes por aprobar";
+}
+<h4 class="mb-3"><i class="bi bi-inboxes"></i> Pendientes por aprobar</h4>
+<div id="tabla"></div>
+
+<div class="modal fade" id="modalAprobar" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">Aprobar solicitud</h5>
+        <button class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+      <div class="modal-body">
+        <label class="form-label">Horas aprobadas</label>
+        <input id="inpHorasAprob" type="number" min="0" class="form-control" />
+        <div class="form-text">1 crédito = 20 horas. Se respetan topes por categoría y máximo global (5).</div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button id="btnConfirmAprob" class="btn btn-success">Aprobar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+@section Scripts{
+<script>
+  Auth.require('admin');
+  let aprobarId=null;
+
+  function render(){
+    UI.tablaAdminPendientes('tabla', Cred.listarPendientes(), {
+      onAprobar: (id)=>{ aprobarId=id; inpHorasAprob.value=''; UI.openModal('modalAprobar'); },
+      onRechazar: (id)=>{ const m=prompt('Motivo del rechazo:')||'Sin motivo'; Cred.rechazar(id,m); UI.toast('Rechazado','warning'); render(); }
+    });
+  }
+
+  document.getElementById('btnConfirmAprob').addEventListener('click', ()=>{
+    const horas = parseInt(inpHorasAprob.value||'0',10);
+    const res = Cred.aprobar(aprobarId, horas);
+    UI.toast(res.msg, res.ok? 'success':'warning');
+    UI.closeModal('modalAprobar'); render();
+  });
+
+  render(); Auth.paintNavUser();
+</script>
+}

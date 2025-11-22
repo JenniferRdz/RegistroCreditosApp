@@ -1,0 +1,252 @@
+﻿@page
+@model RegistroCreditosApp.Pages.Info.TutoriasModel
+@{
+    ViewData["Title"] = "Programa de Tutorías";
+}
+
+<div class="container tut-wrapper py-4">
+    <div class="text-center mb-4">
+        <h1 class="tut-h1 fw-bold">Programa de Tutorías</h1>
+    </div>
+    <div class="row align-items-center g-4 mb-4 tut-hero-row">
+        <div class="col-12 col-lg-7">
+            <h2 class="tut-h2 fw-bold mb-3">¿Qué es la Tutoría?</h2>
+            <p class="tut-lead">
+                La <strong>Tutoría</strong> es un proceso de acompañamiento grupal o individual que un tutor le brinda al estudiante durante
+                <strong>cuatro semestres</strong> en el Instituto Tecnológico con el propósito de contribuir a su formación integral e incidir en
+                las metas institucionales relacionadas con la calidad educativa; elevar los índices de eficiencia terminal, bajar los
+                índices de reprobación y deserción.
+            </p>
+            <p class="tut-strong">
+                El primer semestre se brinda al estudiante Tutoría Grupal.
+            </p>
+            <p class="tut-strong">
+                Del segundo al cuarto semestre se brinda al estudiante Tutoría Individual, se le asigna un Tutor.
+            </p>
+        </div>
+
+        <div class="col-12 col-lg-5">
+            <div class="tut-illust">
+                <img src="/images/tutorias/hero.png" alt="Ilustración de Tutorías" class="w-100 h-100 object-fit-cover">
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-end mb-3">
+        <a href="@Url.Page("/Alumno/Tutorias")" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left"></i> Volver a evidencias
+        </a>
+    </div>
+    <div class="tut-banner my-4">
+        <div class="tut-banner-inner">
+            Si cumples con <strong>4 semestres</strong> de Tutoría se te otorgará <strong>1 crédito</strong> complementario
+        </div>
+    </div>
+
+    <!-- DOS COLUMNAS: Estudiante / Tutor -->
+    <div class="row g-4 tut-duo">
+        <div class="col-12 col-lg-6">
+            <div class="tut-card h-100">
+                <div class="tut-card-title">El estudiante tutorado debe:</div>
+                <ul class="tut-bullets">
+                    <li>Asistir a las reuniones que sea convocado por su tutor.</li>
+                    <li>Recurrir a su tutor para efectos de atención tutorial.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-12 col-lg-6">
+            <div class="tut-card h-100">
+                <div class="tut-card-title">El docente Tutor debe:</div>
+                <p class="mb-2">
+                    Proporcionar atención tutorial de manera profesional y ética a los estudiantes que le son asignados semestralmente,
+                    canalizarlos a instancias correspondientes cuando sea necesario o sus necesidades excedan su competencia,
+                    y dar seguimiento a la situación de cada tutorado.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- LINEAMIENTOS -->
+    <div class="tut-section mt-4">
+        <div class="tut-title text-center">Lineamientos</div>
+
+        <div class="table-responsive rounded-3 shadow-sm">
+            <table class="table mb-0">
+                <tbody>
+                    <tr>
+                        <td class="align-middle">
+                            <span class="fw-semibold">Cuaderno de Trabajo de Tutoría del Estudiante</span>
+                        </td>
+                        <td class="text-end" style="width:180px;">
+                            <a href="/docs/tutorias/cuaderno-estudiante.pdf" class="btn btn-sm btn-primary">LEER MÁS…</a>
+                        </td>
+                    </tr>
+                    <tr class="table-light">
+                        <td class="align-middle">
+                            <span class="fw-semibold">Manual del Tutor</span>
+                        </td>
+                        <td class="text-end">
+                            <a href="/docs/tutorias/manual-tutor.pdf" class="btn btn-sm btn-primary">LEER MÁS…</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="align-middle">
+                            <span class="fw-semibold">Programa de Tutorías TECNM</span>
+                        </td>
+                        <td class="text-end">
+                            <a href="/docs/tutorias/programa-tecnm.pdf" class="btn btn-sm btn-primary">LEER MÁS…</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="tut-cta mt-5">
+        <p class="m-0">
+            Mayores informes con el <strong>Jefe de Departamento de tu carrera</strong><br />
+            o en el <strong>Departamento de Desarrollo Académico</strong>.
+        </p>
+    </div>
+
+</div>
+
+<style>
+    :root {
+        --t-morado: #7c3aed;
+        --t-texto: #0F172A;
+        --t-marron: #5B0F0F;
+    }
+
+    .tut-wrapper {
+        max-width: 1100px;
+        color: var(--t-texto);
+        line-height: 1.65;
+        font-size: 18px;
+    }
+
+    .tut-h1 {
+        color: var(--t-marron);
+        letter-spacing: .5px;
+    }
+
+    .tut-h2 {
+        color: var(--t-texto);
+    }
+
+    .tut-lead {
+        margin-bottom: 12px;
+    }
+
+    .tut-strong {
+        font-weight: 800;
+        color: #0b1324;
+    }
+
+    /* Ilustración  */
+    .tut-illust {
+        border-radius: 18px;
+        overflow: hidden;
+        background: #f8fafc;
+        min-height: 280px;
+        box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    }
+
+    /* Barra azul de sección reutilizable */
+    .tut-title {
+        background: var(--t-morado);
+        color: #fff;
+        padding: 14px 18px;
+        border-radius: 10px;
+        font-weight: 800;
+        letter-spacing: .2px;
+        margin-bottom: 12px;
+    }
+
+    /* Banner central */
+    .tut-banner {
+        text-align: center;
+    }
+
+    .tut-banner-inner {
+        display: inline-block;
+        padding: 18px 22px;
+        border-radius: 12px;
+        background: #f8fafc;
+        border: 1px dashed #cbd5e1;
+        font-weight: 700;
+    }
+
+    /* Tarjetas de deberes */
+    .tut-card {
+        border: 1px solid #e5e7eb;
+        border-left: 6px solid var(--t-azul);
+        background: #fff;
+        border-radius: 12px;
+        padding: 18px;
+    }
+
+    .tut-card-title {
+        font-weight: 800;
+        color: var(--t-texto);
+        margin-bottom: 8px;
+    }
+
+    .tut-bullets {
+        margin: 0 0 0 1rem;
+    }
+
+        .tut-bullets li {
+            margin: .4rem 0;
+        }
+
+    /* Botones y tablas */
+    .table td {
+        padding: 16px;
+    }
+
+    .btn-primary {
+        background: #7c3aed;
+        border-color: #1a73e8;
+    }
+
+        .btn-primary:hover {
+            background: #7c3aed;
+            border-color: #185ec1;
+        }
+
+    /* CTA final */
+    .tut-cta {
+        background: var(--t-morado);
+        color: #fff;
+        padding: 28px;
+        border-radius: 12px;
+        text-align: center;
+        font-size: 1.15rem;
+        font-weight: 600;
+    }
+
+    /* Responsive */
+    @@media (max-width: 992px) {
+        .tut-illust
+
+    {
+        min-height: 220px;
+    }
+
+    }
+
+    @@media (max-width: 640px) {
+        .tut-wrapper
+
+    {
+        font-size: 17px;
+    }
+
+    .tut-cta {
+        font-size: 1rem;
+    }
+
+    }
+</style>

@@ -1,0 +1,85 @@
+﻿<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - Créditos Complementarios</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <!-- Inter para hacer match con el login -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+
+<body class="app-body">
+    <nav class="navbar navbar-expand-lg app-navbar shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" asp-page="/Index">
+                <i class="bi bi-mortarboard-fill brand-icon"></i>
+                <span class="brand-text">Créditos</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div id="mainNav" class="collapse navbar-collapse">
+                <ul class="navbar-nav me-auto">
+                    
+                    <li class="nav-item">
+                        <a class="nav-link" asp-page="/Info/Actividades">
+                            <i class="bi bi-journal-text"></i> Actividades
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="d-flex align-items-center gap-2">
+                    <span id="navUser" class="navbar-text small text-muted"></span>
+                    <button class="btn btn-outline-dark btn-sm rounded-3" onclick="Auth.logout()">
+                        <i class="bi bi-box-arrow-right"></i> Salir
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- línea de acento como en login -->
+    <div class="app-accent"></div>
+
+    <main class="container py-4">
+        @RenderBody()
+    </main>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/mockData.js"></script>
+    <script src="~/js/creditos.js"></script>
+    <script src="~/js/ui.js"></script>
+    <script src="~/js/auth.js"></script>
+    @RenderSection("Scripts", required: false)
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+          // Leer sesión actual del localStorage
+          const session = JSON.parse(localStorage.getItem('demo_session_v1') || 'null');
+          const rol = session?.rol?.toLowerCase() || '';
+
+          // Si el usuario es admin → ocultar la opción de Actividades
+          if (rol === 'admin') {
+            document.querySelector('a[href*="/Info/Actividades"]')?.closest('li')?.remove();
+          }
+
+          // Pintar el nombre en el navbar (ya lo hace Auth, pero refuerzo)
+          const el = document.getElementById('navUser');
+          if (el && session?.nombre) {
+            el.textContent = `${session.nombre} (${rol})`;
+          }
+        });
+    </script>
+
+</body>
+</html>
+
+

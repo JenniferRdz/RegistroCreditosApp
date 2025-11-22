@@ -1,0 +1,327 @@
+﻿@page
+@model RegistroCreditosApp.Pages.Info.ExtraescolaresInfoModel
+@{
+    ViewData["Title"] = "Información: Actividades Extraescolares";
+}
+<section class="ex-hero mb-5 text-center">
+    <div class="hero-bg">
+        <img src="/images/extraescolares/portada.jpg" alt="Actividades Extraescolares">
+    </div>
+
+    <div class="container">
+        <h1 class="fw-bold text-white">Actividades Extraescolares</h1>
+        <p class="lead text-white-50">Fomento integral: deporte, cultura y compromiso cívico.</p>
+    </div>
+</section>
+
+<div class="container">
+    <nav class="ex-back mb-3">
+        <a href="@Url.Page("/Alumno/Extraescolares")"
+           class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-1">
+            <i class="bi bi-arrow-left-short"></i>
+            <span>Volver a evidencias</span>
+        </a>
+    </nav>
+</div>
+
+
+<div class="container ex-wrapper pt-3 pb-4">
+    <!-- Tarjetas resumen -->
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <div class="small text-uppercase text-muted mb-1">Objetivo</div>
+                    <h5 class="fw-semibold">Desarrollo integral</h5>
+                    <p class="mb-0">Promovemos deporte, cultura y civismo para fortalecer hábitos, destrezas y valores que suman a tu formación personal y profesional.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <div class="small text-uppercase text-muted mb-1">Excelencia</div>
+                    <h5 class="fw-semibold">Detección y apoyo</h5>
+                    <p class="mb-0">Identificamos, capacitamos y respaldamos talento para impulsar el rendimiento a nivel Prenacional y Nacional TecNM.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <div class="small text-uppercase text-muted mb-1">Créditos</div>
+                    <h5 class="fw-semibold">20 horas = 1 crédito</h5>
+                    <p class="mb-0">En Extraescolares puedes obtener hasta <strong>2 créditos</strong> (40 horas) con evidencias válidas.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fomento integral -->
+    <div class="ex-section">
+        <div class="ex-title">
+            <span>Fomento Integral</span>
+        </div>
+        <p class="ex-p">
+            Bienvenidos al Departamento de Actividades Extraescolares del Instituto Tecnológico Superior de Monclova. Nuestro propósito es promover el deporte, la recreación, la cultura y el compromiso cívico como pilares del desarrollo integral de nuestros estudiantes.
+        </p>
+        <p class="ex-p">
+            Las actividades extraescolares cultivan aptitudes, capacidades, hábitos y destrezas esenciales. Fomentamos desde la base la detección, capacitación y apoyo a deportistas destacados para impulsar el deporte de excelencia.
+        </p>
+    </div>
+
+    <!-- Deportes y Recreación -->
+    <div class="ex-section">
+        <div class="ex-title">
+            <span>Oferta Programática — Deportes y Recreación</span>
+        </div>
+
+        <div class="row g-3 mb-2">
+            <div class="col-6 col-md-4">
+                <div class="ex-img"><img src="/images/extraescolares/FotoBasquet.png" alt="Básquetbol"></div>
+                <div class="ex-cap">Básquetbol</div>
+            </div>
+            <div class="col-6 col-md-4">
+                <div class="ex-img"><img src="/images/extraescolares/volei.png" alt="Voleibol"></div>
+                <div class="ex-cap">Voleibol</div>
+            </div>
+            <div class="col-6 col-md-4">
+                <div class="ex-img"><img src="/images/extraescolares/FotoBeisbol.jpeg" alt="Béisbol"></div>
+                <div class="ex-cap">Béisbol</div>
+            </div>
+            <div class="col-6 col-md-4">
+                <div class="ex-img"><img src="/images/extraescolares/tochoBndera.jpeg" alt="Tocho Bandera"></div>
+                <div class="ex-cap">Tocho Bandera</div>
+            </div>
+            <div class="col-6 col-md-4">
+                <div class="ex-img"><img src="/images/extraescolares/Fotoajedrez.jpeg" alt="Ajedrez"></div>
+                <div class="ex-cap">Ajedrez</div>
+            </div>
+        </div>
+
+        <p class="ex-p">
+            Organizamos torneos intramuros y participación en Ligas Universitarias, además de Eventos Prenacionales y Nacionales del TecNM.
+        </p>
+    </div>
+
+    <!-- Cultura y Cívico -->
+    <div class="ex-section">
+        <div class="ex-title">
+            <span>Oferta Programática — Cultura y Compromiso Cívico</span>
+        </div>
+
+        <div class="row g-3 mb-2">
+            <div class="col-6 col-md-4">
+                <div class="ex-img"><img src="/images/extraescolares/musica.jpeg" alt="Música"></div>
+                <div class="ex-cap">Música</div>
+            </div>
+            <div class="col-6 col-md-4">
+                <div class="ex-img"><img src="/images/extraescolares/danza.jpg" alt="Danza"></div>
+                <div class="ex-cap">Danza</div>
+            </div>
+            <div class="col-6 col-md-4">
+                <div class="ex-img"><img src="/images/extraescolares/teatro.jpeg" alt="Teatro"></div>
+                <div class="ex-cap">Teatro</div>
+            </div>
+            <div class="col-6 col-md-4">
+                <div class="ex-img"><img src="/images/extraescolares/lectura.png" alt="Círculos de Lectura"></div>
+                <div class="ex-cap">Círculos de Lectura</div>
+            </div>
+            <div class="col-6 col-md-4">
+                <div class="ex-img"><img src="/images/extraescolares/arte.png" alt="Arte"></div>
+                <div class="ex-cap">Arte</div>
+            </div>
+            <div class="col-6 col-md-4">
+                <div class="ex-img"><img src="/images/extraescolares/banda.jpeg" alt="Banda de Guerra y Escolta"></div>
+                <div class="ex-cap">Banda de Guerra y Escolta</div>
+            </div>
+        </div>
+
+        <p class="ex-p">
+            Representamos al Instituto en eventos por invitación y en encuentros Prenacionales y Nacionales del TecNM en las áreas artística y cívica.
+        </p>
+    </div>
+
+    <!-- Misión y Visión -->
+    <div class="ex-section">
+        <div class="ex-title">
+            <span>Misión y Visión</span>
+        </div>
+        <div class="row g-3">
+            <div class="col-12 col-lg-6">
+                <div class="ex-callout">
+                    <div class="fw-semibold mb-1">Misión</div>
+                    <p class="mb-0">Planificar, organizar, coordinar y ejecutar la difusión cultural, deportiva y cívica, alineada con el modelo educativo vigente y el proceso estratégico institucional, con liderazgo congruente y cultura de calidad.</p>
+                </div>
+            </div>
+            <div class="col-12 col-lg-6">
+                <div class="ex-callout">
+                    <div class="fw-semibold mb-1">Visión</div>
+                    <p class="mb-0">Fomentar y regular actividades culturales, deportivas y cívicas mediante la cohesión y convivencia de la comunidad estudiantil, mejorando su calidad de vida.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="ex-section">
+        <div class="ex-title">
+            <span>¡Construyamos Juntos!</span>
+        </div>
+        <p class="ex-p">
+            Para informes e inscripción, acude al <strong>Departamento de Actividades Extraescolares (área del Gimnasio)</strong>.
+            También consulta Facebook: <em>Deportes y Cultura Tec Monclova</em>.
+        </p>
+    </div>
+
+</div>
+
+<style>
+    :root {
+        --ex-azul: #0F3B66;
+        --ex-texto: #0F172A;
+    }
+
+    .ex-wrapper {
+        max-width: 1100px;
+        color: var(--ex-texto);
+        line-height: 1.65;
+        font-size: 18px;
+    }
+
+    .ex-section {
+        margin-bottom: 32px;
+    }
+
+    .ex-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: var(--ex-azul);
+        color: #fff;
+        padding: 14px 18px;
+        border-radius: 10px;
+        font-weight: 800;
+        font-size: 1.12rem;
+        letter-spacing: .2px;
+        margin: 24px 0 12px;
+    }
+
+    .ex-icon {
+        width: 24px;
+        height: 24px;
+        flex-shrink: 0;
+    }
+
+    .ex-p {
+        margin: 8px 0 18px;
+    }
+
+    .ex-img {
+        border-radius: 12px;
+        overflow: hidden;
+        aspect-ratio: 16/10;
+    }
+
+        .ex-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+    .ex-cap {
+        font-size: .9rem;
+        color: #475569;
+        margin-top: 6px;
+    }
+
+    .ex-callout {
+        border: 1px solid #e5e7eb;
+        border-left: 6px solid var(--ex-azul);
+        background: #f8fafc;
+        border-radius: 10px;
+        padding: 16px;
+    }
+
+    /* Responsive */
+    @@media (max-width: 640px) {
+        .ex-title {
+            font-size: 1.02rem;
+            padding: 12px 14px;
+        }
+
+        .ex-icon {
+            width: 20px;
+            height: 20px;
+        }
+    }
+    
+    .ex-hero {
+        position: relative;
+        height: auto !important;
+        min-height: 0 !important;
+        margin-bottom: 0;
+    }
+
+        .ex-hero .hero-bg {
+            position: relative;
+        }
+
+            .ex-hero .hero-bg img {
+                width: 100%;
+                height: 300px; /* ajustable */
+                object-fit: cover;
+            }
+
+        /* Texto encima de la imagen */
+        .ex-hero .container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+        }
+
+
+    /* Botón atrás  */
+    .ex-back {
+        position: relative;
+        z-index: 2;
+    }
+       
+        .ex-back .btn {
+            border-radius: 10px;
+        }
+
+    /* Títulos de sección */
+    .ex-title {
+        display: flex;
+        align-items: center;
+        background: #7c3aed;
+        color: #fff;
+        padding: 14px 18px;
+        border-radius: 10px;
+        font-weight: 800;
+        font-size: 1.12rem;
+        letter-spacing: .2px;
+        margin: 24px 0 12px;
+        box-shadow: 0 1px 0 rgba(0,0,0,.05) inset;
+    }
+
+    /* Responsive */
+    @@media (max-width:640px) {
+        .ex-hero
+
+    {
+        height: 32vh;
+        min-height: 220px;
+    }
+
+    .ex-title {
+        font-size: 1.02rem;
+        padding: 12px 14px;
+    }
+
+    }
+</style>

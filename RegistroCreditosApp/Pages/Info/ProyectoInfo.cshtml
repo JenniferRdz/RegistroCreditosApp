@@ -1,0 +1,239 @@
+﻿@page
+@model RegistroCreditosApp.Pages.Info.ProyectoModel
+@{
+    ViewData["Title"] = "Información: Proyecto / Participación";
+}
+
+<!-- HERO -->
+<section class="proj-hero mb-4">
+    <img src="/images/proyecto/hero (3).jpg" alt="Proyectos y participación">
+    <div class="hero-mask"></div>
+
+    <div class="hero-copy container text-center">
+        <h1 class="display-6 fw-bold text-white m-0">
+            <span class="title-chip">Proyecto / Participación</span>
+        </h1>
+        <p class="lead text-white-50 mb-0 mt-2">
+            Aporta a tu comunidad académica y acredita horas con evidencia válida.
+        </p>
+    </div>
+</section>
+
+<!-- Botón volver -->
+<div class="container">
+    <nav class="mb-3 text-start">
+        <a asp-page="/Alumno/Proyecto"
+           class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-1">
+            <i class="bi bi-arrow-left-short"></i>
+            <span>Volver a evidencias</span>
+        </a>
+    </nav>
+</div>
+
+<!-- CONTENIDO -->
+<div class="container projinfo-wrapper pb-5">
+
+    <!-- Resumen -->
+    <div class="pi-title">
+        <i class="bi bi-flag-fill me-2"></i> Resumen
+    </div>
+
+    <div class="row g-3 mb-3">
+        <div class="col-12 col-lg-4">
+            <div class="card card-accent shadow-sm h-100">
+                <div class="card-body">
+                    <div class="small text-uppercase text-muted mb-1">Créditos</div>
+                    <h5 class="fw-semibold mb-2">Máximo 1 crédito</h5>
+                    <p class="mb-0">Cada crédito equivale a <strong>20 horas</strong> verificables a partir de evidencias válidas.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-4">
+            <div class="card card-accent shadow-sm h-100">
+                <div class="card-body">
+                    <div class="small text-uppercase text-muted mb-1">Ámbitos</div>
+                    <h5 class="fw-semibold mb-2">Proyectos y Participaciones</h5>
+                    <ul class="mb-0 ps-3 nice-list">
+                        <li>Proyectos académicos o tecnológicos.</li>
+                        <li>Participación en congresos, concursos, ferias o hackathons.</li>
+                        <li>Ponencias, talleres impartidos o representación institucional.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-4">
+            <div class="card card-accent shadow-sm h-100">
+                <div class="card-body">
+                    <div class="small text-uppercase text-muted mb-1">Validación</div>
+                    <h5 class="fw-semibold mb-2">Revisión por comité</h5>
+                    <p class="mb-0">Tu evidencia es revisada por el área correspondiente. Se notificará si es <strong>Aprobada</strong> o <strong>Rechazada</strong>, con observaciones.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ¿Qué cuenta? -->
+    <div class="pi-title">
+        <i class="bi bi-check2-circle me-2"></i> ¿Qué cuenta como Proyecto / Participación?
+    </div>
+
+    <div class="card card-accent shadow-sm mb-3">
+        <div class="card-body">
+            <p class="mb-2">Ejemplos de actividades <strong>válidas</strong>:</p>
+            <ul class="ps-3 nice-list mb-3">
+                <li>Participación en congresos, coloquios, ferias científicas o tecnológicas.</li>
+                <li>Concursos, Olimpiadas y hackathons (locales, regionales o nacionales).</li>
+                <li>Proyecto de innovación, prototipo, desarrollo de software o solución tecnológica.</li>
+                <li>Ponente, tallerista, mentor o representante en eventos institucionales.</li>
+            </ul>
+
+            <p class="mb-2">Actividades <strong>no válidas</strong> (sin aval institucional o no relacionadas al objetivo formativo):</p>
+            <ul class="ps-3 nice-list">
+                <li>Actividades sin constancia oficial o sin firma y sello.</li>
+                <li>Participaciones no relacionadas con tu formación académica.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Requisitos -->
+    <div class="pi-title">
+        <i class="bi bi-file-earmark-check-fill me-2"></i> Requisitos de la evidencia
+    </div>
+
+    <div class="card card-accent shadow-sm mb-3">
+        <div class="card-body">
+            <ul class="ps-3 nice-list">
+                <li>Formato PDF o imagen (JPG/PNG) legible.</li>
+                <li>Nombre completo del estudiante y matrícula.</li>
+                <li>Descripción de la actividad, fechas y <strong>horas</strong> realizadas.</li>
+                <li><strong>Firma y sello</strong> del responsable o institución anfitriona.</li>
+                <li>En su caso, anexar programa, convocatoria, agenda o constancias complementarias.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Proceso -->
+    <div class="pi-title">
+        <i class="bi bi-diagram-3-fill me-2"></i> Proceso de validación
+    </div>
+
+    <div class="card card-accent shadow-sm">
+        <div class="card-body">
+            <ol class="ps-3 nice-list">
+                <li>Sube tu evidencia firmada desde “Proyecto / Participación”.</li>
+                <li>El área revisora valida la autenticidad y el número de horas.</li>
+                <li>Recibirás el resultado en el sistema: Aprobado / Rechazado con observaciones.</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="pi-cta mt-4">
+        ¿Dudas sobre el tipo de actividad o evidencias? Contacta al
+        <strong>Departamento de Vinculación</strong> o con tu <strong>Jefe de Carrera</strong>.
+    </div>
+</div>
+
+<style>
+    :root {
+        --pi-azul: #0F3B66;
+        --pi-texto: #0F172A;
+        --pi-prim: #1a73e8;
+        --pi-morado: #7c3aed;
+    }
+
+    /* ===== HERO ===== */
+    .proj-hero {
+        position: relative;
+        height: 38vh;
+        min-height: 260px;
+        margin-bottom: 1.25rem;
+    }
+
+        .proj-hero > img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+    .hero-mask {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom, rgba(0,0,0,.25), rgba(0,0,0,.55));
+        pointer-events: none; /* no bloquea clicks */
+    }
+
+    .hero-copy {
+        position: relative;
+        z-index: 2;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        text-align: center;
+    }
+    /* Etiqueta azul detrás del título */
+    .title-chip {
+        display: inline-block;
+        padding: .25rem .6rem;
+        border-radius: .5rem;
+        box-shadow: 0 3px 10px rgba(0,0,0,.18);
+    }
+
+    /* ===== CONTENIDO ===== */
+    .projinfo-wrapper {
+        max-width: 1100px;
+        color: var(--pi-texto);
+        line-height: 1.65;
+        font-size: 18px;
+    }
+
+    /* Barra de sección */
+    .pi-title {
+        background: var(--pi-morado);
+        color: #fff;
+        padding: 12px 16px;
+        border-radius: 10px;
+        font-weight: 800;
+        letter-spacing: .2px;
+        margin: 24px 0 12px;
+        display: flex;
+        align-items: center;
+    }
+
+    /* Tarjetas con acento azul a la izquierda */
+    .card-accent {
+        border: 1px solid #e5e7eb;
+        border-left: 6px solid var(--pi-morado);
+        border-radius: 12px;
+        background: #fff;
+    }
+
+    /* Listas más legibles */
+    .nice-list > li + li {
+        margin-top: .35rem;
+    }
+
+    .pi-cta {
+        background: var(--pi-morado);
+        color: #fff;
+        padding: 22px;
+        border-radius: 12px;
+        text-align: center;
+        font-weight: 600;
+    }
+
+    .btn {
+        border-radius: 10px;
+    }
+
+    .btn-outline-secondary {
+        border-color: #cbd5e1;
+    }
+</style>

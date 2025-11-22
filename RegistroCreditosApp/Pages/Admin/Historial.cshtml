@@ -1,0 +1,16 @@
+﻿@page
+@model RegistroCreditosApp.Pages.Admin.HistorialModel
+@{
+    ViewData["Title"] = "Historial";
+}
+<h4 class="mb-3"><i class="bi bi-clock-check"></i> Historial de solicitudes</h4>
+<div id="tabla"></div>
+
+@section Scripts{
+<script>
+  Auth.require('admin');
+  function render(){ UI.tablaAdminHist('tabla', Cred.listarHistorial()); }
+  render(); Auth.paintNavUser();
+</script>
+}
+

@@ -1,0 +1,122 @@
+﻿@page
+@{
+    Layout = "_AuthLayout";
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="auth-container">
+    <div class="auth-background"></div>
+
+    <div class="auth-card shadow-lg">
+        <h1 class="auth-title text-center">Iniciar sesión</h1>
+        <p class="auth-sub text-center mb-4">Sistema de Créditos Complementarios</p>
+
+        <ul class="nav nav-pills justify-content-center mb-3" id="tabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="alumno-tab" data-bs-toggle="tab" data-bs-target="#alumno" type="button">
+                    <i class="bi bi-person-fill"></i> Alumno
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="admin-tab" data-bs-toggle="tab" data-bs-target="#admin" type="button">
+                    <i class="bi bi-shield-lock-fill"></i> Servicios Escolares
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+            <!-- Alumno -->
+            <div class="tab-pane fade show active" id="alumno">
+                <form id="formAlumno" class="vstack gap-3">
+                    <div>
+                        <label class="form-label">Matrícula</label>
+                        <div class="input-group input-group-lg">
+                            <span class="input-group-text"><i class="bi bi-person-vcard"></i></span>
+                            <input id="matricula" class="form-control" placeholder="Ej. I21050383" required />
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="form-label">Contraseña</label>
+                        <div class="input-group input-group-lg">
+                            <span class="input-group-text"><i class="bi bi-key-fill"></i></span>
+                            <input id="passAlumno" type="password" class="form-control" placeholder="ITSM5000" required />
+                            <button type="button" class="btn btn-outline-secondary px-3 border-start-0 rounded-end-4" id="btnShowA">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button class="btn login-btn btn-lg w-100" type="submit">Entrar</button>
+                </form>
+            </div>
+
+            <!-- Admin -->
+            <div class="tab-pane fade" id="admin">
+                <form id="formAdmin" class="vstack gap-3">
+                    <div>
+                        <label class="form-label">Usuario</label>
+                        <div class="input-group input-group-lg">
+                            <span class="input-group-text"><i class="bi bi-person-gear"></i></span>
+                            <input id="usuario" class="form-control" placeholder="admin_se" required />
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="form-label">Contraseña</label>
+                        <div class="input-group input-group-lg">
+                            <span class="input-group-text"><i class="bi bi-shield-lock"></i></span>
+                            <input id="passAdmin" type="password" class="form-control" placeholder="Admin#2025" required />
+                            <button type="button" class="btn btn-outline-secondary px-3 border-start-0 rounded-end-4" id="btnShowB">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button class="btn login-btn btn-lg w-100" type="submit">Entrar</button>
+                </form>
+            </div>
+        </div>
+
+        <p class="text-center small text-muted mt-3">
+            Demo Alumno: <code>I21050383</code> / <code>ITSM5000</code> |
+            Demo Admin: <code>admin_se</code> / <code>Admin#2025</code>
+        </p>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Mostrar/ocultar contraseña
+        const toggles = [
+          { btn: 'btnShowA', input: 'passAlumno' },
+          { btn: 'btnShowB', input: 'passAdmin' }
+        ];
+        toggles.forEach(({btn, input}) => {
+          const b = document.getElementById(btn);
+          const i = document.getElementById(input);
+          if(b && i) {
+            b.addEventListener('click', () => {
+              const type = i.type === 'password' ? 'text' : 'password';
+              i.type = type;
+              b.querySelector('i').classList.toggle('bi-eye');
+              b.querySelector('i').classList.toggle('bi-eye-slash');
+            });
+          }
+        });
+
+        document.getElementById('formAlumno').addEventListener('submit', e => {
+          e.preventDefault();
+          const ok = Auth.loginAlumno(matricula.value.trim(), passAlumno.value.trim());
+          if(!ok) return UI.toast('Credenciales inválidas', 'danger');
+          window.location.href = '/Alumno/Dashboard';
+        });
+
+        document.getElementById('formAdmin').addEventListener('submit', e => {
+          e.preventDefault();
+          const ok = Auth.loginAdmin(usuario.value.trim(), passAdmin.value.trim());
+          if(!ok) return UI.toast('Credenciales inválidas', 'danger');
+          window.location.href = '/Admin/Pendientes';
+        });
+    </script>
+}

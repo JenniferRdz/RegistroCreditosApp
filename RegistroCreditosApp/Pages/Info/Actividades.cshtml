@@ -1,0 +1,205 @@
+﻿@page
+@model RegistroCreditosApp.Pages.Info.ActividadesModel
+@{
+    ViewData["Title"] = "Actividades Complementarias";
+}
+
+<!-- Hero con imagen -->
+<section class="hero position-relative mb-5"
+         style="background-image:url('/images/banner-actividades.jpg');
+                background-size:cover;
+                background-position:center;
+                color:#fff;
+                padding:100px 0;">
+    <div class="hero-overlay position-absolute top-0 start-0 w-100 h-100"
+         style="background:rgba(0,0,0,0.45);"></div>
+    <div class="container position-relative text-center">
+        <h1 class="display-5 fw-bold">Actividades Complementarias</h1>
+        <p class="lead">Complementa tu formación integral con competencias, talento y participación.</p>
+    </div>
+</section>
+
+<div class="container mb-5 ac-wrapper">
+    <div class="text-center mb-4">
+        <h3 class="fw-bold text-primary">¿QUÉ SON LAS ACTIVIDADES COMPLEMENTARIAS?</h3>
+    </div>
+    <p class="fs-5 text-justify">
+        Son todas aquellas actividades extra clases que realiza el estudiante en beneficio de su formación integral con el objetivo de complementar su formación y desarrollo de competencias profesionales, así como descubrir talentos para la integración a las selecciones de las diferentes disciplinas: deportivas, cívicas, culturales o académicas, en donde participa el
+        <strong>Instituto Tecnológico de Monclova</strong> a nivel estatal, regional y/o federal.
+    </p>
+
+    <p class="fs-6 text-muted text-center mt-3 mb-2">
+        Haz clic en cada título para leer la información.
+    </p>
+
+    <div class="text-center fs-1 mt-2 mb-4">👇</div>
+
+    <!-- Acordeón -->
+    <div class="accordion" id="acordion-actividades">
+
+        <!-- Importancia -->
+        <div class="accordion-item mb-3 border-0">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed ac-title" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#ac1"
+                        aria-expanded="false" aria-controls="ac1">
+                    <svg class="ac-icon" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10" fill="none" stroke="#ffffff" stroke-width="2" />
+                        <path d="M12 7v10M7 12h10" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    Importancia de las Actividades Complementarias
+                </button>
+            </h2>
+            <div id="ac1" class="accordion-collapse collapse" data-bs-parent="#acordion-actividades">
+                <div class="accordion-body">
+                    Fomentar la creatividad de los Estudiantes y el pensamiento divergente, o lo que es lo mismo,
+                    la capacidad de desarrollar soluciones creativas a los problemas que se les puedan presentar.
+                </div>
+            </div>
+        </div>
+
+        <!-- Tipos -->
+        <div class="accordion-item mb-3 border-0">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed ac-title" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#ac2"
+                        aria-expanded="false" aria-controls="ac2">
+                    <svg class="ac-icon" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10" fill="none" stroke="#ffffff" stroke-width="2" />
+                        <path d="M12 7v10M7 12h10" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    Tipo de Actividades Complementarias
+                </button>
+            </h2>
+            <div id="ac2" class="accordion-collapse collapse" data-bs-parent="#acordion-actividades">
+                <div class="accordion-body">
+                    <ul class="ac-lista">
+                        <li>Tutoría.</li>
+                        <li>Actividades extra escolares (Deportivas, cívicas y/o culturales).</li>
+                        <li>Círculos de lectura.</li>
+                        <li>Proyectos de investigación.</li>
+                        <li>Cursos Mooc´s.</li>
+                        <li>Participación en eventos académicos.</li>
+                        <li>Emprendimiento.</li>
+                        <li>Proyectos interdisciplinarios.</li>
+                        <li>Construcción de prototipos y Desarrollo Tecnológico.</li>
+                        <li>Conservación al medio ambiente.</li>
+                        <li>Participación en ediciones.</li>
+                        <li>O aquellas que valide el Comité Académico del Instituto Tecnológico de San Luis Potosí.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Valor -->
+        <div class="accordion-item mb-3 border-0">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed ac-title" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#ac3"
+                        aria-expanded="false" aria-controls="ac3">
+                    <svg class="ac-icon" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10" fill="none" stroke="#ffffff" stroke-width="2" />
+                        <path d="M12 7v10M7 12h10" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    Valor de las Actividades Complementarias
+                </button>
+            </h2>
+            <div id="ac3" class="accordion-collapse collapse" data-bs-parent="#acordion-actividades">
+                <div class="accordion-body">
+                    El valor total requerido es de <strong>5 créditos</strong>, considerando que por cada crédito equivale a <strong>20 horas</strong> verificables, y su cumplimiento debe obtenerse dentro de los primeros <strong>6 semestres</strong>.
+                </div>
+            </div>
+        </div>
+
+        <!-- Beneficios -->
+        <div class="accordion-item mb-3 border-0">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed ac-title" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#ac4"
+                        aria-expanded="false" aria-controls="ac4">
+                    <svg class="ac-icon" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10" fill="none" stroke="#ffffff" stroke-width="2" />
+                        <path d="M12 7v10M7 12h10" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    Beneficios que aportan las Actividades Complementarias
+                </button>
+            </h2>
+            <div id="ac4" class="accordion-collapse collapse" data-bs-parent="#acordion-actividades">
+                <div class="accordion-body">
+                    <ul class="ac-lista">
+                        <li>Alivio del estrés y la rutina de muchas horas lectivas.</li>
+                        <li>Fomentan la socialización, cooperación y el sentimiento de pertenencia al grupo.</li>
+                        <li>Ayudan a descubrir nuevas habilidades.</li>
+                        <li>Impulsan la creatividad y la participación estudiantil.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<style>
+    :root {
+        --azul-encabezado: #7c3aed;
+        --texto: #0F172A;
+        --fondo: #FFFFFF;
+    }
+
+    .ac-wrapper {
+        max-width: 1100px;
+        color: var(--texto);
+        line-height: 1.65;
+        font-size: 18px;
+    }
+
+    .ac-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: var(--azul-encabezado);
+        color: #fff !important;
+        font-weight: 800;
+        font-size: 1.25rem;
+        border-radius: 6px;
+        padding: 14px 18px;
+        letter-spacing: .2px;
+    }
+
+        .ac-title:not(.collapsed) {
+            background: #0D345A;
+            box-shadow: none;
+        }
+
+    .ac-icon {
+        width: 24px;
+        height: 24px;
+        flex-shrink: 0;
+    }
+
+    .accordion-button::after {
+        filter: invert(1);
+    }
+
+    .ac-lista {
+        margin: 10px 0 26px;
+        padding-left: 28px;
+    }
+
+        .ac-lista li {
+            margin: 6px 0;
+        }
+
+    @@media (max-width:640px) {
+        .ac-title {
+            font-size: 1.1rem;
+            padding: 12px 14px;
+        }
+
+        .ac-icon {
+            width: 20px;
+            height: 20px;
+        }
+    }
+</style>

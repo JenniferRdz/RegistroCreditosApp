@@ -1,0 +1,122 @@
+﻿@page
+@model RegistroCreditosApp.Pages.Alumno.TutoriasModel
+@{
+    ViewData["Title"] = "Tutorías";
+}
+
+<!-- Encabezado -->
+<div class="container py-4">
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+        <h2 class="fw-bold mb-0">Tutorías <small class="text-muted">(máx. 2 créditos)</small></h2>
+        <a href="@Url.Page("/Info/Tutorias")" class="btn btn-outline-secondary">
+            <i class="bi bi-info-circle me-1"></i> Información de Tutorías
+        </a>
+    </div>
+
+    <!-- Formulario -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+            <form method="post" enctype="multipart/form-data" class="row g-3 align-items-center">
+                <div class="col-lg-6">
+                    <label class="form-label small mb-1">Evidencia (p.ej., formato_tutoria.pdf)</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-paperclip"></i></span>
+                        <input type="file" name="ArchivoEvidencia" accept=".pdf,.jpg,.jpeg,.png" class="form-control" required />
+                    </div>
+                    <div class="form-text">PDF/JPG/PNG — máx. 10&nbsp;MB.</div>
+                </div>
+
+                <div class="col-lg-3">
+                    <label class="form-label small mb-1">Horas solicitadas</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-clock"></i></span>
+                        <input type="number" name="HorasSolicitadas" min="1" step="1" class="form-control" placeholder="20" />
+                    </div>
+                </div>
+
+                <div class="col-lg-3 d-grid">
+                    <label class="form-label invisible">.</label>
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-cloud-upload me-1"></i> Subir</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Tabla -->
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table align-middle mb-0 table-hover">
+                    <thead class="table-light">
+                        <tr class="text-uppercase small text-muted">
+                            <th style="width:80px;">ID</th>
+                            <th>Archivo</th>
+                            <th class="text-center" style="width:160px;">Estado</th>
+                            <th class="text-center" style="width:150px;">Horas aprob.</th>
+                            <th class="text-center" style="width:120px;">Créditos</th>
+                            <th>Obs.</th>
+                            <th style="width:120px;"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+         
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    :root {
+        --azul: #0F3B66;
+    }
+
+    .card {
+        border-radius: 14px;
+    }
+
+    .btn {
+        border-radius: 10px;
+    }
+
+    .table thead th {
+        letter-spacing: .4px;
+    }
+
+    .table-hover tbody tr:hover {
+        background: #f8fafc;
+    }
+
+    /* badges estado */
+    .bg-wait {
+        background: #fff3cd;
+        color: #664d03;
+    }
+
+    .bg-acc {
+        background: #e6f4ea;
+        color: #0b6b2d;
+    }
+
+    .bg-rej {
+        background: #fde7e9;
+        color: #8a1c1c;
+    }
+
+    .btn-primary {
+        background: linear-gradient(90deg, #7c3aed, #2563eb);
+        color: #fff;
+        border: none;
+        border-radius: 12px;
+        padding: 0.8rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+        }
+</style>
